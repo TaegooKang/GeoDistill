@@ -1,0 +1,17 @@
+# data / weights / outputs
+/data
+/pretrained
+/outputs
+*.pth
+*.pkl
+wandb/
+lightning_logs/
+/mmdetection3d
+
+# build
+build/
+dist/
+*.egg-info
+*.so
+__pycache__/
+*.pyc
