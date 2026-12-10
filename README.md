@@ -1,6 +1,10 @@
 # GeoDistill: Distilling Volumetric Scene Geometry for Camera-Only 3D Object Detection
 
-<!-- TODO: add author list, paper / arXiv link and teaser figure -->
+Jongkyung Im<sup>\*</sup>, Taegoo Kang<sup>\*</sup>, Jung Uk Kim<sup>†</sup>, Sung-Ho Bae<sup>†</sup>
+
+<sup>\*</sup>Equal contribution &nbsp; <sup>†</sup>Corresponding authors
+
+<!-- TODO: add paper / arXiv link -->
 **AAAI 2027** | [Paper](TODO) | [Supplementary](TODO)
 
 ## News
@@ -59,10 +63,10 @@ CBGS, 8 epochs). The checkpoints are listed in the [Model Zoo](#model-zoo).
 
 | Model | Description | Download | mAP | NDS |
 | --- | --- | --- | --- | --- |
-| CenterPoint | LiDAR teacher (voxel 0.1 m, frozen) | [centerpoint.pth](TODO) | – | – |
-| Geometry decoder | Stage I decoder (CBGS, 2 epochs) | [geometry_decoder.pth](TODO) | – | – |
+| CenterPoint | LiDAR teacher (voxel 0.1 m, frozen) | [centerpoint.pth](https://github.com/TaegooKang/GeoDistill/releases/download/v1.0/centerpoint.pth) | – | – |
+| Geometry decoder | Stage I decoder (CBGS, 2 epochs) | [geometry_decoder.pth](https://github.com/TaegooKang/GeoDistill/releases/download/v1.0/geometry_decoder.pth) | – | – |
 | GeoDistill (BEVDepth) | ResNet-50, 256×704, CBGS, 8 epochs | TBD | 42.6 | 53.2 |
-| GeoDistill (BEVDepth) | ResNet-101, 512×1408, CBGS, 8 epochs | [geodistill_bevdepth_r101_cbgs_e8.pth](TODO) | 46.5 | 56.0 |
+| GeoDistill (BEVDepth) | ResNet-101, 512×1408, CBGS, 8 epochs | [geodistill_bevdepth_r101_cbgs_e8.pth](https://github.com/TaegooKang/GeoDistill/releases/download/v1.0/geodistill_bevdepth_r101_cbgs_e8.pth) | 46.5 | 56.0 |
 
 mAP / NDS are on nuScenes val, as reported in the paper. The ResNet-50 checkpoint will be released soon.
 The student checkpoints are the EMA models after 8 epochs. They contain only the camera student; the frozen teacher is
@@ -124,7 +128,7 @@ pip install mmdet==2.28.2 mmsegmentation==0.30.0
 **6. Clone this repository**
 
 ```bash
-git clone https://github.com/TODO/GeoDistill.git
+git clone https://github.com/TaegooKang/GeoDistill.git
 cd GeoDistill
 ```
 
@@ -192,6 +196,12 @@ the GT boxes.
 ## Pretrained Weights
 
 Download the weights in the [Model Zoo](#model-zoo) into `pretrained/`:
+
+```shell
+mkdir -p pretrained
+URL=https://github.com/TaegooKang/GeoDistill/releases/download/v1.0
+wget -P pretrained $URL/centerpoint.pth $URL/geometry_decoder.pth $URL/geodistill_bevdepth_r101_cbgs_e8.pth
+```
 
 ```
 GeoDistill
@@ -319,7 +329,7 @@ TBD
 <!-- ```bibtex
 @inproceedings{geodistill2027,
   title     = {GeoDistill: Distilling Volumetric Scene Geometry for Camera-Only 3D Object Detection},
-  author    = {TODO},
+  author    = {Im, Jongkyung and Kang, Taegoo and Kim, Jung Uk and Bae, Sung-Ho},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
