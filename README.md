@@ -248,7 +248,6 @@ Outputs in `outputs/geodistill_bevdepth_r50_cbgs_e8/`:
 - `tb_logs/version_*/checkpoints/`: full Lightning checkpoints (with optimizer state). To resume an interrupted run,
   pass one of them with `--ckpt_path`.
 
-On 4× H100 one epoch takes about 4 hours.
 
 ### Stage II: GeoDistill (BEVDepth, ResNet-101, 512×1408, CBGS, 8 epochs)
 
@@ -259,7 +258,7 @@ python geodistill/exps/nuscenes/geodistill/stage2_geodistill_bevdepth_r101_cbgs_
 
 Same teacher, decoder, losses and optimization as ResNet-50. Only the student changes: a ResNet-101 image backbone,
 512×1408 input (train-time resize range 0.9–1.1) and 128 BEV channels per frame. Outputs go to
-`outputs/geodistill_bevdepth_r101_cbgs_e8/`. On 4× H100 one epoch takes about 8.5 hours.
+`outputs/geodistill_bevdepth_r101_cbgs_e8/`. 
 
 ## Evaluation
 
@@ -313,12 +312,15 @@ This code is built on [BEVDepth](https://github.com/Megvii-BaseDetection/BEVDept
 [CenterPoint](https://github.com/tianweiy/CenterPoint). We thank the authors for releasing their code.
 
 ## Citation
+```
+TBD
+```
 
-```bibtex
+<!-- ```bibtex
 @inproceedings{geodistill2027,
   title     = {GeoDistill: Distilling Volumetric Scene Geometry for Camera-Only 3D Object Detection},
   author    = {TODO},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
-```
+``` -->
